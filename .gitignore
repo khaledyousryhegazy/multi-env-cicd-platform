@@ -80,3 +80,8 @@ logs/
 Thumbs.db
 
 notes.md
+
+# --- Kubernetes secret manifests (real secrets are created out of band) ---
+secret-*.yaml
+helm/templates/secret-*.yaml
+**/secret-*.yaml
