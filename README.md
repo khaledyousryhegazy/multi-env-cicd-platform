@@ -34,6 +34,12 @@ node db/seed.js
 node db/create-mentor.js "Name" "email" "password" "bio"
 ```
 
+> **Secrets:** the `myapp-secret` Kubernetes Secret (RDS host, user, password and the JWT
+> secret) is created out of band and is not committed to this repo. Create it in the
+> cluster or from your secrets manager before running the Helm deploy above, e.g.
+> `kubectl create secret generic myapp-secret -n myapp --from-env-file=secrets.env`.
+> The chart expects the secret to exist; it does not define it.
+
 ## CI/CD Flow
 
 1. Push to `develop`/`main` → CI builds & pushes Docker images
